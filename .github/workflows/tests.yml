@@ -1,0 +1,47 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # The wiremock npm package runs the WireMock jar, so it needs Java.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit, config and golden-file tests
+        run: npm run test:unit
+
+      - name: Start WireMock (fake Intune API)
+        run: |
+          npx wiremock --port 8089 --disable-banner > wiremock.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:8089/__admin/health && break; sleep 1; done
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            test-results/junit.xml
+            wiremock.log

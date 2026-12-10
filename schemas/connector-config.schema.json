@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Connector config (effective = base + customer override)",
+  "type": "object",
+  "required": ["connector", "matchKey", "fieldMappings", "filters", "decommissionAction"],
+  "additionalProperties": false,
+  "properties": {
+    "connector": { "type": "string", "enum": ["intune"] },
+    "matchKey": { "type": "string", "minLength": 1 },
+    "fieldMappings": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "id", "deviceName", "serialNumber", "operatingSystem",
+          "osVersion", "userPrincipalName", "lastSyncDateTime", "managementState"
+        ]
+      }
+    },
+    "filters": {
+      "type": "object",
+      "required": ["excludeOperatingSystems"],
+      "additionalProperties": false,
+      "properties": {
+        "excludeOperatingSystems": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "decommissionAction": { "type": "string", "enum": ["retire", "delete"] }
+  }
+}

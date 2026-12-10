@@ -1,0 +1,15 @@
+{
+  "connector": "intune",
+  "matchKey": "serial_number",
+  "fieldMappings": {
+    "name": "deviceName",
+    "serial_number": "serialNumber",
+    "os": "operatingSystem",
+    "os_version": "osVersion",
+    "assigned_to": "userPrincipalName"
+  },
+  "filters": {
+    "excludeOperatingSystems": []
+  },
+  "decommissionAction": "retire"
+}

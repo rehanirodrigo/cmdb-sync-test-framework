@@ -1,0 +1,26 @@
+[
+  {
+    "name": "MINE-LAPTOP-01",
+    "serial_number": "PF3ABC01",
+    "os": "Windows",
+    "os_version": "10.0.22631",
+    "assigned_to": "jo.smith@example.com",
+    "last_checkin": "2026-11-30T08:15:00Z"
+  },
+  {
+    "name": "MACBOOK-DESIGN",
+    "serial_number": "C02XK1",
+    "os": "macOS",
+    "os_version": "15.1",
+    "assigned_to": null,
+    "last_checkin": "2026-11-29T22:00:00Z"
+  },
+  {
+    "name": "LAB-SERVER-02",
+    "serial_number": "VMW-5521",
+    "os": "Linux",
+    "os_version": "Ubuntu 24.04",
+    "assigned_to": "it.ops@example.com",
+    "last_checkin": "2026-12-01T03:45:00Z"
+  }
+]

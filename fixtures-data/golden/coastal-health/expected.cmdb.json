@@ -1,0 +1,30 @@
+[
+  {
+    "name": "MINE-LAPTOP-01",
+    "serial_number": "PF3ABC01",
+    "os": "Windows",
+    "os_version": "10.0.22631",
+    "assigned_to": "jo.smith@example.com"
+  },
+  {
+    "name": "MACBOOK-DESIGN",
+    "serial_number": "C02XK1",
+    "os": "macOS",
+    "os_version": "15.1",
+    "assigned_to": null
+  },
+  {
+    "name": "FIELD-PHONE-07",
+    "serial_number": "R58N90",
+    "os": "Android",
+    "os_version": "14",
+    "assigned_to": "site.lead@example.com"
+  },
+  {
+    "name": "IPAD-RECEPTION",
+    "serial_number": "DMPX77",
+    "os": "iOS",
+    "os_version": "18.1",
+    "assigned_to": "front.desk@example.com"
+  }
+]

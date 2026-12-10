@@ -1,0 +1,51 @@
+# Azure DevOps version of the same pipeline.
+# Stage 1 runs fast checks on every PR; stage 2 runs end-to-end tests only if stage 1 passes.
+trigger:
+  - main
+pr:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: FastChecks
+    jobs:
+      - job: unit
+        steps:
+          - task: NodeTool@0
+            inputs: { versionSpec: "22.x" }
+          - script: npm ci
+            displayName: Install
+          - script: npm run typecheck
+            displayName: Typecheck
+          - script: npm run test:unit
+            displayName: Unit, config and golden-file tests
+          - task: PublishTestResults@2
+            condition: always()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: test-results/junit.xml
+              testRunTitle: Unit tests
+
+  - stage: EndToEnd
+    dependsOn: FastChecks
+    jobs:
+      - job: e2e
+        steps:
+          - task: NodeTool@0
+            inputs: { versionSpec: "22.x" }
+          - script: npm ci
+            displayName: Install
+          - script: |
+              npx wiremock --port 8089 --disable-banner > wiremock.log 2>&1 &
+              for i in $(seq 1 30); do curl -sf http://localhost:8089/__admin/health && break; sleep 1; done
+            displayName: Start WireMock (fake Intune API)
+          - script: npm run test:e2e
+            displayName: End-to-end tests
+          - task: PublishTestResults@2
+            condition: always()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: test-results/junit.xml
+              testRunTitle: End-to-end tests

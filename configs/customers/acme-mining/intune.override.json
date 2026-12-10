@@ -1,0 +1,9 @@
+{
+  "fieldMappings": {
+    "last_checkin": "lastSyncDateTime"
+  },
+  "filters": {
+    "excludeOperatingSystems": ["Android", "iOS"]
+  },
+  "decommissionAction": "delete"
+}

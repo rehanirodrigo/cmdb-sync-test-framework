@@ -1,0 +1,27 @@
+[
+  {
+    "id": "g-001", "deviceName": "MINE-LAPTOP-01", "serialNumber": "pf3abc01",
+    "operatingSystem": "Windows", "osVersion": "10.0.22631", "userPrincipalName": "jo.smith@example.com",
+    "lastSyncDateTime": "2026-11-30T08:15:00Z", "managementState": "managed"
+  },
+  {
+    "id": "g-002", "deviceName": "  MACBOOK-DESIGN  ", "serialNumber": "C02XK1",
+    "operatingSystem": "macOS", "osVersion": "15.1", "userPrincipalName": null,
+    "lastSyncDateTime": "2026-11-29T22:00:00Z", "managementState": "managed"
+  },
+  {
+    "id": "g-003", "deviceName": "FIELD-PHONE-07", "serialNumber": "R58N90",
+    "operatingSystem": "Android", "osVersion": "14", "userPrincipalName": "site.lead@example.com",
+    "lastSyncDateTime": "2026-12-01T01:30:00Z", "managementState": "managed"
+  },
+  {
+    "id": "g-004", "deviceName": "LAB-SERVER-02", "serialNumber": "VMW-5521",
+    "operatingSystem": "Linux", "osVersion": "Ubuntu 24.04", "userPrincipalName": "it.ops@example.com",
+    "lastSyncDateTime": "2026-12-01T03:45:00Z", "managementState": "managed"
+  },
+  {
+    "id": "g-005", "deviceName": "IPAD-RECEPTION", "serialNumber": "DMPX77",
+    "operatingSystem": "iOS", "osVersion": "18.1", "userPrincipalName": "front.desk@example.com",
+    "lastSyncDateTime": "2026-11-28T12:00:00Z", "managementState": "managed"
+  }
+]
